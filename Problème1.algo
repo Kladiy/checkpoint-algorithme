@@ -1,0 +1,48 @@
+ALGORITHM Sum_Distinct_Elements
+VAR
+    tab1: ARRAY[0..3] OF INTEGER;   // First array
+    tab2: ARRAY[0..4] OF INTEGER;   // Second array
+    i, j: INTEGER;                  // Loop counters
+    n1, n2: INTEGER;                // Sizes of the arrays
+    sum: INTEGER;                  // Final result
+    found: BOOLEAN;                // To check if element is common
+
+BEGIN
+    // Initialize arrays
+    tab1[0] := 3; tab1[1] := 1; tab1[2] := 7; tab1[3] := 9;
+    tab2[0] := 2; tab2[1] := 4; tab2[2] := 1; tab2[3] := 9; tab2[4] := 3;
+    
+    n1 := 4;
+    n2 := 5;
+    sum := 0;
+
+    // Check elements from tab1
+    FOR i FROM 0 TO n1 - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO n2 - 1 DO
+            IF tab1[i] = tab2[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum := sum + tab1[i];
+        END_IF
+    END_FOR
+
+    // Check elements from tab2
+    FOR i FROM 0 TO n2 - 1 DO
+        found := FALSE;
+        FOR j FROM 0 TO n1 - 1 DO
+            IF tab2[i] = tab1[j] THEN
+                found := TRUE;
+            END_IF
+        END_FOR
+        IF found = FALSE THEN
+            sum := sum + tab2[i];
+        END_IF
+    END_FOR
+
+    // Print the result
+    Write("The sum of distinct elements is: " + sum)
+
+END

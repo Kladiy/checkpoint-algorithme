@@ -1,0 +1,35 @@
+ALGORITHM Check_Orthogonality
+VAR
+    v1, v2: ARRAY[0..2] OF REAL;     // Vectors with 3 components
+    ps: REAL;                        // To store dot product
+    i, j, n: INTEGER;
+    nb_pairs: INTEGER;
+
+BEGIN
+    nb_pairs := 2;       // You can change this number
+    n := 3;              // Vector dimension
+
+    FOR i FROM 1 TO nb_pairs DO
+        // Input vector 1
+        Write("Enter vector v1 of pair ", i)
+        FOR j FROM 0 TO n - 1 DO
+            Read(v1[j]);
+        END_FOR
+
+        // Input vector 2
+        Write("Enter vector v2 of pair ", i)
+        FOR j FROM 0 TO n - 1 DO
+            Read(v2[j]);
+        END_FOR
+
+        // Call procedure
+        dot_product(v1, v2, n, ps);
+
+        // Check orthogonality
+        IF ps = 0 THEN
+            Write("Vectors of pair ", i, " are orthogonal.")
+        ELSE
+            Write("Vectors of pair ", i, " are NOT orthogonal.")
+        END_IF
+    END_FOR
+END
